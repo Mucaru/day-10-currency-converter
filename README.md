@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💱 Day 10 — Currency Converter
 
-## Getting Started
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss)
+![Recharts](https://img.shields.io/badge/Recharts-2-22c55e?style=flat-square)
+![Vercel](https://img.shields.io/badge/Deployed-Vercel-black?style=flat-square&logo=vercel)
 
-First, run the development server:
+Part of my **100 Days 100 Web Apps** challenge.
 
-```bash
+## 🌐 Live Demo
+
+[day-10-currency-converter.vercel.app](https://day-10-currency-converter.vercel.app)
+
+## ✨ Features
+
+- 💱 Real-time currency conversion across 12 major currencies
+- 📈 7-day rate history chart powered by Recharts
+- ↔️ Swap currencies with one click
+- 🔢 Smart number formatting with thousand separators
+- ⚡ Rates cached hourly via Next.js fetch cache
+- 🔐 API key protected via Route Handler (never exposed to client)
+- 📱 Fully responsive design
+- ♿ Accessible — keyboard navigation & screen reader friendly
+
+## 🛠️ Tech Stack
+
+| Layer | Tech |
+|---|---|
+| Framework | Next.js 15 App Router |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Chart | Recharts |
+| API | ExchangeRate API (free tier) |
+| Deploy | Vercel |
+
+## 📁 Project Structure
+
+\`\`\`
+day-10-currency-converter/
+├── app/
+│   ├── api/exchange/route.ts
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── converter/
+│   │   ├── CurrencyConverter.tsx
+│   │   ├── CurrencySelect.tsx
+│   │   ├── AmountInput.tsx
+│   │   └── ResultDisplay.tsx
+│   └── chart/
+│       └── RateChart.tsx
+├── hooks/
+│   └── useExchangeRate.ts
+├── lib/
+│   └── api.ts
+├── types/
+│   └── currency.ts
+└── constants/
+    └── currencies.ts
+\`\`\`
+
+## 🧠 What I Learned
+
+- **Route Handler** as security layer — API key never reaches the browser
+- **\`next: { revalidate }\`** for server-side fetch caching
+- **Custom hook** pattern to separate state logic from UI
+- **Debounce** with \`setTimeout\` cleanup to prevent excessive API calls
+- **\`Intl.NumberFormat\`** for locale-aware number formatting
+- **\`type="text"\` + \`inputMode="decimal"\`** for better mobile UX than \`type="number"\`
+- **Recharts** \`ResponsiveContainer\` + custom tooltip composition
+
+## 🚀 Running Locally
+
+\`\`\`bash
+git clone https://github.com/Mucaru/day-10-currency-converter.git
+cd day-10-currency-converter
+npm install
+cp .env.example .env.local
+# Add your API key from https://www.exchangerate-api.com
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔑 Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+\`\`\`env
+EXCHANGE_RATE_API_KEY=your_api_key_here
+\`\`\`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Get a free API key at [exchangerate-api.com](https://www.exchangerate-api.com)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> Part of [100 Days 100 Web Apps](https://github.com/Mucaru) by Mucaru
